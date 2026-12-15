@@ -283,6 +283,28 @@
 
         </main>
 
+        <script>
+            async function thingy() {
+                const url = "https://zuni.apatheticdell.net/api/collections/hello/records/apdsite";
+                
+                try {
+                    
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) { throw new Error(`Response status: ${response.status}`); }
+
+                    const bulletins_json = await response.json();
+                    
+                    console.log(bulletins_json.value);
+
+                    return(bulletins_json);
+
+                } catch (error) { console.error(error.message); return null; }            
+            }
+            
+            thingy();
+        </script>
+
         <footer>
             <p>Copyright &#169; ApatheticDELL</p>
             <p>Website created by ApatheticDELL and <a href="https://bunnytub.com/">BunnyTub</a></p>
